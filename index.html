@@ -1,0 +1,178 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="A static prediction-market web app prototype inspired by Polymarket. Mock data only; no real trading."
+    />
+    <meta name="theme-color" content="#080b10" />
+    <meta property="og:title" content="Prediction Market Prototype" />
+    <meta
+      property="og:description"
+      content="Explore mock prediction markets, order tickets, charts, and portfolio views."
+    />
+    <meta property="og:type" content="website" />
+    <title>Prediction Market Prototype</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <aside class="sidebar" aria-label="Primary navigation">
+        <div class="brand">
+          <div class="brand-mark" aria-hidden="true">P</div>
+          <div>
+            <strong>Prediction Market</strong>
+            <span>Unofficial prototype</span>
+          </div>
+        </div>
+
+        <nav class="nav-list">
+          <button class="nav-item active" type="button" data-view="markets">
+            <span class="icon">⌂</span>
+            Markets
+          </button>
+          <button class="nav-item" type="button" data-view="portfolio">
+            <span class="icon">◧</span>
+            Portfolio
+          </button>
+          <button class="nav-item" type="button" data-view="activity">
+            <span class="icon">↯</span>
+            Activity
+          </button>
+        </nav>
+
+        <div class="sidebar-card">
+          <span class="eyebrow">Wallet</span>
+          <strong>$12,480.90</strong>
+          <small>Available balance</small>
+        </div>
+      </aside>
+
+      <main class="main">
+        <header class="topbar">
+          <div class="search-wrap">
+            <span class="search-icon" aria-hidden="true">⌕</span>
+            <input id="searchInput" type="search" placeholder="Search markets, events, outcomes" />
+          </div>
+          <div class="topbar-actions">
+            <button id="leaderboardButton" class="ghost-button" type="button">Leaderboard</button>
+            <button id="connectButton" class="primary-button" type="button">Connect Wallet</button>
+          </div>
+        </header>
+
+        <section class="notice-bar" aria-label="Prototype notice">
+          <strong>Demo mode</strong>
+          <span>This is an unofficial static prototype with mock data. No wallet connection or real trading is performed.</span>
+        </section>
+
+        <section class="ticker-band" aria-label="Live market highlights">
+          <div>
+            <span>BTC above $110k</span>
+            <strong>64%</strong>
+          </div>
+          <div>
+            <span>Fed cuts in June</span>
+            <strong>31%</strong>
+          </div>
+          <div>
+            <span>Champions final over 2.5</span>
+            <strong>58%</strong>
+          </div>
+          <div>
+            <span>AI bill passes Senate</span>
+            <strong>44%</strong>
+          </div>
+        </section>
+
+        <section class="content-grid">
+          <div class="markets-panel">
+            <div class="section-heading">
+              <div>
+                <span class="eyebrow">Explore</span>
+                <h1>Prediction markets</h1>
+              </div>
+              <div class="segmented" id="categoryTabs" aria-label="Market category filter"></div>
+            </div>
+
+            <div class="market-list" id="marketList" aria-live="polite"></div>
+          </div>
+
+          <aside class="detail-panel">
+            <article class="market-detail">
+              <div class="detail-header">
+                <span id="detailCategory" class="pill"></span>
+                <span id="detailVolume"></span>
+              </div>
+              <h2 id="detailTitle"></h2>
+              <p id="detailDescription"></p>
+
+              <div class="chart-wrap">
+                <canvas id="oddsChart" width="680" height="280" aria-label="Price history chart"></canvas>
+              </div>
+
+              <div class="outcome-row">
+                <button id="yesButton" class="outcome-button yes selected" type="button">
+                  <span>Yes</span>
+                  <strong id="yesPrice"></strong>
+                </button>
+                <button id="noButton" class="outcome-button no" type="button">
+                  <span>No</span>
+                  <strong id="noPrice"></strong>
+                </button>
+              </div>
+            </article>
+
+            <article class="trade-ticket">
+              <div class="section-heading compact">
+                <div>
+                  <span class="eyebrow">Order ticket</span>
+                  <h2 id="ticketSide">Buy Yes</h2>
+                </div>
+                <span id="ticketPrice" class="quote-chip"></span>
+              </div>
+
+              <label for="amountInput">Amount</label>
+              <div class="amount-control">
+                <input id="amountInput" type="number" min="1" step="1" value="250" />
+                <span>USDC</span>
+              </div>
+
+              <dl class="ticket-metrics">
+                <div>
+                  <dt>Shares</dt>
+                  <dd id="sharesOutput"></dd>
+                </div>
+                <div>
+                  <dt>Max payout</dt>
+                  <dd id="payoutOutput"></dd>
+                </div>
+                <div>
+                  <dt>Potential return</dt>
+                  <dd id="returnOutput"></dd>
+                </div>
+              </dl>
+
+              <button id="placeOrderButton" class="trade-button" type="button">Place mock order</button>
+              <p id="orderMessage" class="order-message" role="status"></p>
+            </article>
+
+            <article class="portfolio-panel">
+              <div class="section-heading compact">
+                <div>
+                  <span class="eyebrow">Positions</span>
+                  <h2>Portfolio</h2>
+                </div>
+                <strong>$4,372</strong>
+              </div>
+              <div id="portfolioList" class="portfolio-list"></div>
+            </article>
+          </aside>
+        </section>
+      </main>
+    </div>
+
+    <script src="./app.js" defer></script>
+  </body>
+</html>

@@ -1,0 +1,5 @@
+/_redirects / 404
+/_headers / 404
+/netlify.toml / 404
+/README.md / 404
+/* /index.html 200
